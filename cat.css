@@ -145,28 +145,6 @@ h2 {
 dt { text-transform: uppercase; font-size: 0.8rem; }
 dd { margin: 0 0 0.6rem; }
 
-.legende { font-size: 0.85rem; color: #555; }
-.legende meter { width: 120px; }
-
-.remarque { font-size: 0.9rem; color: #666; }
-
-/* ---------- Compétences (grille Bootstrap) ---------- */
-.competence {
-  height: 100%;
-  padding: 1.1rem;
-  border-radius: 12px;
-  background-color: white;
-  border: 2px dashed #c9d3df;
-  transition: background-color 0.3s;
-}
-
-.competence h3 { font-size: 1.1rem; font-weight: bold; }
-
-/* pseudo-élément : une coche devant chaque compétence */
-.competence h3::before { content: "✔ "; }
-
-.competence p { margin: 0; font-size: 1rem; }
-
 /* ---------- Pied de page (Flexbox) ---------- */
 footer {
   display: flex;
@@ -201,7 +179,6 @@ address { align-self: flex-end; text-align: right; margin: 0; }
 .theme-disp main h2,
 .theme-disp dt { color: #c0392b; border-left-color: #c0392b; }
 .theme-disp .carte { border-top-color: #c0392b; }
-.theme-disp .competence:hover { background-color: #fdecea; border-color: #c0392b; }
 
 /* Transformation : bleu */
 .theme-transfo .bandeau {
@@ -211,7 +188,6 @@ address { align-self: flex-end; text-align: right; margin: 0; }
 .theme-transfo main h2,
 .theme-transfo dt { color: #1f6fb2; border-left-color: #1f6fb2; }
 .theme-transfo .carte { border-top-color: #1f6fb2; }
-.theme-transfo .competence:hover { background-color: #e8f1fb; border-color: #1f6fb2; }
 
 /* Émergents : vert */
 .theme-emer .bandeau {
@@ -221,7 +197,6 @@ address { align-self: flex-end; text-align: right; margin: 0; }
 .theme-emer main h2,
 .theme-emer dt { color: #1e8449; border-left-color: #1e8449; }
 .theme-emer .carte { border-top-color: #1e8449; }
-.theme-emer .competence:hover { background-color: #e8f8ee; border-color: #1e8449; }
 
 /* ---------- Animation (une seule) ---------- */
 @keyframes pulsation {
