@@ -50,7 +50,7 @@ p { font-size: 1.1rem; }
   padding: 2rem 5%;
   color: white;
   background-size: cover;
-  background-position: center;
+  background-position: center 65%;   /* le titre de l'image reste au-dessus du titre de la page */
 }
 
 .bandeau figure { margin: 0; }
@@ -192,7 +192,6 @@ address { align-self: flex-end; text-align: right; margin: 0; }
 /* Disparition : rouge */
 .theme-disp .bandeau {
   background-image: url("disparition.png");
-  background-position: center 65%;
 }
 .theme-disp main h2,
 .theme-disp dt { color: #c0392b; border-left-color: #c0392b; }
