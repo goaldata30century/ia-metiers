@@ -1,11 +1,10 @@
 /* =====================================================
    cat.css : feuille de style COMMUNE aux 3 pages catégories
-   Même mise en page pour les 3 pages, seule la couleur
-   d'accent change grâce à la classe du <body> :
+   Même mise en page pour les 3 pages ; la classe du <body>
+   change la couleur et l'image de la bannière :
    .theme-disp (rouge) / .theme-transfo (bleu) / .theme-emer (vert)
    ===================================================== */
 
-/* ---------- Base ---------- */
 * { box-sizing: border-box; }
 
 body {
@@ -16,8 +15,6 @@ body {
 }
 
 p { font-size: 1.1rem; }
-
-::selection { background-color: rgb(20, 58, 75); color: white; }
 
 /* ---------- Menu principal (Flexbox) ---------- */
 .menu { background-color: rgb(20, 58, 75); }
@@ -44,40 +41,32 @@ p { font-size: 1.1rem; }
 /* sélecteur d'attribut : la page active */
 .menu a[aria-current="page"] { font-weight: bold; border-bottom: 4px solid white; }
 
-/* ---------- Bannière (Flexbox) ---------- */
+/* ---------- Bannière avec image de fond (Flexbox) ---------- */
 .bandeau {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  padding: 1.8rem 5%;
+  padding: 2rem 5%;
   color: white;
-  border-bottom: 6px solid rgb(20, 58, 75);
+  background-size: cover;
+  background-position: center;
 }
 
-.bandeau figure { margin: 0; flex-shrink: 0; }
+.bandeau figure { margin: 0; }
 
 .bandeau img {
   width: 100px;
   height: 100px;
-  object-fit: cover;
   background-color: white;
   border: 4px solid white;
-  animation: pulsation 2.5s ease-in-out infinite;
-  transition: transform 0.6s;
+  animation: pulsation 2.5s ease-in-out infinite;   /* la seule animation de la page */
 }
 
-.bandeau img:hover { transform: rotate(360deg); }
+.bandeau h1 { margin: 0; font-weight: bold; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); }
 
-.bandeau h1 {
-  margin: 0;
-  font-weight: bold;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.35);
-  animation: glisser 0.9s ease-out;
-}
+.bandeau p { margin: 0.3rem 0 0; font-size: 1.2rem; }
 
-.bandeau p { margin: 0.3rem 0 0; font-size: 1.2rem; opacity: 0.95; }
-
-/* ---------- Menu des sections (collé en haut au défilement) ---------- */
+/* ---------- Menu des sections (collé en haut) ---------- */
 .sous-menu {
   display: flex;
   justify-content: center;
@@ -89,10 +78,7 @@ p { font-size: 1.1rem; }
   z-index: 10;
 }
 
-.sous-menu .btn { transition: transform 0.2s; }
-.sous-menu .btn:hover { transform: scale(1.08); }
-
-/* ---------- Disposition principale : contenu + aside (Flexbox) ---------- */
+/* ---------- Contenu + aside (Flexbox) ---------- */
 .grille-page {
   display: flex;
   align-items: flex-start;
@@ -100,49 +86,35 @@ p { font-size: 1.1rem; }
   padding: 1.5rem 5%;
 }
 
-.contenu { flex: 3; min-width: 0; }
+.contenu { flex: 3; }
 
 aside {
   flex: 1;
-  position: sticky;
-  top: 4.5rem;
   background-color: white;
   border-radius: 15px;
-  padding: 1rem 1.2rem;
+  padding: 1rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.cadre-video iframe {
+aside iframe {
   width: 100%;
   height: 200px;
   border: 0;
   border-radius: 10px;
 }
 
-.legende-video { font-size: 0.9rem; color: #666; font-style: italic; margin: 0.5rem 0 0; }
+.legende-video { font-size: 0.9rem; color: #666; font-style: italic; }
 
-/* ---------- Sections ---------- */
-section {
-  margin-bottom: 2.5rem;
-  scroll-margin-top: 4.5rem;
-  animation: apparaitre 0.8s ease-out both;
-}
-
-/* un léger délai pour chaque section : effet « en cascade » */
-section:nth-of-type(2) { animation-delay: 0.15s; }
-section:nth-of-type(3) { animation-delay: 0.3s; }
+/* ---------- Titres des sections ---------- */
+section { margin-bottom: 2.5rem; }
 
 h2 {
   font-size: 1.7rem;
   font-weight: bold;
-  color: rgb(20, 58, 75);
   padding-left: 0.8rem;
-  border-left: 6px solid rgb(20, 58, 75);
+  border-left: 6px solid;
   margin: 1rem 0;
 }
-
-/* pseudo-classe :target : la section cliquée dans le menu est mise en valeur */
-section:target h2 { animation: clignoter 1.2s ease-in-out 2; }
 
 /* ---------- Cartes (Flexbox) ---------- */
 .duo, .grille-metiers {
@@ -152,61 +124,45 @@ section:target h2 { animation: clignoter 1.2s ease-in-out 2; }
 }
 
 .carte {
-  flex: 1 1 280px;
+  flex: 1 1 260px;
   background-color: white;
   border-radius: 15px;
   padding: 1.3rem;
-  border-top: 5px solid rgb(20, 58, 75);
+  border-top: 5px solid;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: transform 0.3s;
 }
 
-.carte:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16); }
+.carte:hover { transform: translateY(-8px); }
 
 .carte h3 { font-size: 1.3rem; font-weight: bold; }
 
-/* pseudo-élément : grande première lettre dans les articles de présentation */
+/* pseudo-élément : grande première lettre */
 .duo .carte p::first-letter { font-size: 2rem; font-weight: bold; }
 
-abbr[title] { cursor: help; text-decoration: underline dotted; }
+.icone { font-size: 2.6rem; }
 
-/* cartes métiers */
-.metier { flex: 1 1 250px; display: flex; flex-direction: column; }
+dt { text-transform: uppercase; font-size: 0.8rem; }
+dd { margin: 0 0 0.6rem; }
 
-.icone {
-  font-size: 2.6rem;
-  display: inline-block;
-  transition: transform 0.4s;
-}
+.legende { font-size: 0.85rem; color: #555; }
+.legende meter { width: 120px; }
 
-/* combinaison :hover + descendant : l'icône zoome quand on survole la carte */
-.metier:hover .icone { transform: scale(1.35) rotate(-10deg); }
+.remarque { font-size: 0.9rem; color: #666; }
 
-dl { margin-bottom: 0.8rem; flex-grow: 1; }
-dt { color: rgb(20, 58, 75); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
-dd { margin: 0 0 0.6rem; font-size: 1rem; }
-
-/* dernier élément de la liste sans marge (pseudo-classe) */
-dd:last-child { margin-bottom: 0; }
-
-.legende { font-size: 0.85rem; color: #555; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-.legende meter { width: 120px; height: 1rem; }
-.legende span { font-weight: bold; }
-
-.remarque { font-size: 0.9rem; color: #666; margin-top: 1rem; }
-
-/* ---------- Compétences (grille Bootstrap + style perso) ---------- */
+/* ---------- Compétences (grille Bootstrap) ---------- */
 .competence {
   height: 100%;
   padding: 1.1rem;
   border-radius: 12px;
   background-color: white;
   border: 2px dashed #c9d3df;
-  transition: background-color 0.3s, border-color 0.3s;
+  transition: background-color 0.3s;
 }
 
 .competence h3 { font-size: 1.1rem; font-weight: bold; }
 
+/* pseudo-élément : une coche devant chaque compétence */
 .competence h3::before { content: "✔ "; }
 
 .competence p { margin: 0; font-size: 1rem; }
@@ -222,80 +178,68 @@ footer {
   color: white;
 }
 
-.bloc-footer { flex: 2 1 300px; }
-
 footer h2 { color: white; border-left-color: white; font-size: 1.2rem; }
 
-footer ul { padding-left: 1.2rem; }
-footer li { margin-bottom: 0.4rem; }
 footer a { color: #d7e6f5; }
 footer a:hover { color: white; }
 
 /* sélecteur d'attribut : flèche après les liens externes */
 footer a[href^="http"]::after { content: " ↗"; }
 
-address { flex: 1 1 200px; align-self: flex-end; text-align: right; margin: 0; }
+address { align-self: flex-end; text-align: right; margin: 0; }
 
 /* =====================================================
-   THÈMES : la couleur d'accent change selon la page
-   (sélecteurs descendants à partir de la classe du body)
+   THÈMES : couleur et image de fond selon la page
+   (un voile de couleur sur l'image garde le texte lisible)
    ===================================================== */
 
 /* Disparition : rouge */
-.theme-disp .bandeau { background-color: #c0392b; }
+.theme-disp .bandeau {
+  background-color: #c0392b;
+  background-image: linear-gradient(rgba(192, 57, 43, 0.8), rgba(192, 57, 43, 0.8)), url("disparition.jpeg");
+}
 .theme-disp main h2,
 .theme-disp dt { color: #c0392b; border-left-color: #c0392b; }
 .theme-disp .carte { border-top-color: #c0392b; }
 .theme-disp .competence:hover { background-color: #fdecea; border-color: #c0392b; }
 
 /* Transformation : bleu */
-.theme-transfo .bandeau { background-color: #1f6fb2; }
+.theme-transfo .bandeau {
+  background-color: #1f6fb2;
+  background-image: linear-gradient(rgba(31, 111, 178, 0.8), rgba(31, 111, 178, 0.8)), url("transformation.jpg");
+}
 .theme-transfo main h2,
 .theme-transfo dt { color: #1f6fb2; border-left-color: #1f6fb2; }
 .theme-transfo .carte { border-top-color: #1f6fb2; }
 .theme-transfo .competence:hover { background-color: #e8f1fb; border-color: #1f6fb2; }
 
 /* Émergents : vert */
-.theme-emer .bandeau { background-color: #1e8449; }
+.theme-emer .bandeau {
+  background-color: #1e8449;
+  background-image: linear-gradient(rgba(30, 132, 73, 0.8), rgba(30, 132, 73, 0.8)), url("emergent.png");
+}
 .theme-emer main h2,
 .theme-emer dt { color: #1e8449; border-left-color: #1e8449; }
 .theme-emer .carte { border-top-color: #1e8449; }
 .theme-emer .competence:hover { background-color: #e8f8ee; border-color: #1e8449; }
 
-
-/* ---------- Animations (keyframes) ---------- */
+/* ---------- Animation (une seule) ---------- */
 @keyframes pulsation {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); }
-  50%      { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
 }
 
-@keyframes glisser {
-  from { opacity: 0; transform: translateX(-40px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes apparaitre {
-  from { opacity: 0; transform: translateY(25px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes clignoter {
-  0%, 100% { background-color: transparent; }
-  50%      { background-color: #fff3c4; }
-}
-
-/* ---------- Responsive (media queries) ---------- */
+/* ---------- Responsive ---------- */
 @media (max-width: 992px) {
   .grille-page { flex-direction: column; }
-  aside { position: static; width: 100%; }
-  .cadre-video iframe { height: 320px; }
+  aside { width: 100%; }
+  aside iframe { height: 320px; }
 }
 
 @media (max-width: 600px) {
   .menu ul { flex-direction: column; text-align: center; }
   .bandeau { flex-direction: column; text-align: center; }
   .bandeau h1 { font-size: 1.8rem; }
-  .sous-menu .btn-group { flex-wrap: wrap; justify-content: center; }
-  .cadre-video iframe { height: 200px; }
+  aside iframe { height: 200px; }
   address { text-align: left; }
 }
