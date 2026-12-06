@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Métiers en transformation – L'IA et les métiers</title>
+  <!-- Bootstrap 5.1.3 : seulement quelques classes (boutons, grille, images), pas de template -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+  <link rel="stylesheet" href="cat.css">
+</head>
+<body class="theme-transfo">
+
+  <!-- ===== Menu principal ===== -->
+  <nav class="menu" aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">⬅ Accueil</a></li>
+      <li><a href="disparition.html">Métiers en voie de disparition</a></li>
+      <li><a href="transformation.html" aria-current="page">Métiers en transformation</a></li>
+      <li><a href="emergent.html">Métiers émergents</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== Bannière ===== -->
+  <header class="bandeau">
+    <figure>
+      <img src="images/transformation.jpeg" alt="Logo : une boucle reliant une mallette et un engrenage" class="rounded-circle img-fluid">
+      <figcaption class="visually-hidden">Logo : une boucle reliant une mallette et un engrenage</figcaption>
+    </figure>
+    <div>
+      <h1>Métiers en transformation</h1>
+      <p>L'humain et la machine travaillent désormais ensemble.</p>
+    </div>
+  </header>
+
+  <!-- ===== Menu des sections de la page ===== -->
+  <nav class="sous-menu" aria-label="Sections de la page">
+    <div class="btn-group">
+      <a class="btn btn-primary btn-sm" href="#presentation">Présentation</a>
+      <a class="btn btn-primary btn-sm" href="#metiers">Liste des métiers</a>
+      <a class="btn btn-primary btn-sm" href="#competences">Compétences</a>
+      <a class="btn btn-light btn-sm" href="index.html">Accueil</a>
+    </div>
+  </nav>
+
+  <main class="grille-page">
+    <div class="contenu">
+
+      <section id="presentation">
+        <h2>Présentation</h2>
+        <div class="duo">
+          <article class="carte">
+            <h3>Le <i lang="en">machine learning</i> en imagerie médicale</h3>
+            <p>Entraînés sur des millions d'images, les algorithmes repèrent des anomalies parfois <mark>invisibles même pour l'œil d'un spécialiste</mark>. Le radiologue garde la <strong>décision finale</strong> mais travaille plus vite et plus sûrement.</p>
+          </article>
+          <article class="carte">
+            <h3>Les assistants de code et le <i lang="en">vibe coding</i></h3>
+            <p>Les modèles d'IA générative écrivent, testent et corrigent du code à partir d'une simple description. Le développeur devient un <mark>chef d'orchestre</mark> qui guide, vérifie et assemble.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="metiers">
+        <h2>Liste des métiers</h2>
+        <div class="grille-metiers">
+
+          <article class="carte metier">
+            <span class="icone" aria-hidden="true">🩻</span>
+            <h3>Radiologue</h3>
+            <dl>
+              <dt>Outil d'IA utilisé</dt>
+              <dd>Détection d'anomalies par apprentissage automatique.</dd>
+              <dt>Ce qui change</dt>
+              <dd>L'IA trie les examens urgents ; le médecin confirme le diagnostic.</dd>
+            </dl>
+            <label class="legende">Part des tâches assistées par l'IA : <meter min="0" max="100" low="33" high="66" optimum="50" value="60">60 %</meter> <span>60 %</span></label>
+          </article>
+
+          <article class="carte metier">
+            <span class="icone" aria-hidden="true">💻</span>
+            <h3>Développeur web</h3>
+            <dl>
+              <dt>Outil d'IA utilisé</dt>
+              <dd>Assistants de code fondés sur l'IA générative.</dd>
+              <dt>Ce qui change</dt>
+              <dd>Le code de base est généré ; le développeur conçoit et vérifie.</dd>
+            </dl>
+            <label class="legende">Part des tâches assistées par l'IA : <meter min="0" max="100" low="33" high="66" optimum="50" value="65">65 %</meter> <span>65 %</span></label>
+          </article>
+
+          <article class="carte metier">
+            <span class="icone" aria-hidden="true">📊</span>
+            <h3>Comptable</h3>
+            <dl>
+              <dt>Outil d'IA utilisé</dt>
+              <dd>Lecture automatique des factures et rapprochements bancaires.</dd>
+              <dt>Ce qui change</dt>
+              <dd>Moins de saisie, plus de conseil et d'analyse pour les clients.</dd>
+            </dl>
+            <label class="legende">Part des tâches assistées par l'IA : <meter min="0" max="100" low="33" high="66" optimum="50" value="55">55 %</meter> <span>55 %</span></label>
+          </article>
+
+          <article class="carte metier">
+            <span class="icone" aria-hidden="true">🌍</span>
+            <h3>Traducteur</h3>
+            <dl>
+              <dt>Outil d'IA utilisé</dt>
+              <dd>Traduction automatique neuronale.</dd>
+              <dt>Ce qui change</dt>
+              <dd>Le traducteur relit, adapte le ton et garantit la justesse.</dd>
+            </dl>
+            <label class="legende">Part des tâches assistées par l'IA : <meter min="0" max="100" low="33" high="66" optimum="50" value="70">70 %</meter> <span>70 %</span></label>
+          </article>
+
+          <article class="carte metier">
+            <span class="icone" aria-hidden="true">📱</span>
+            <h3>Community manager</h3>
+            <dl>
+              <dt>Outil d'IA utilisé</dt>
+              <dd>Génération de textes, d'images et analyse des interactions.</dd>
+              <dt>Ce qui change</dt>
+              <dd>Les publications sont préparées plus vite ; la stratégie reste humaine.</dd>
+            </dl>
+            <label class="legende">Part des tâches assistées par l'IA : <meter min="0" max="100" low="33" high="66" optimum="50" value="50">50 %</meter> <span>50 %</span></label>
+          </article>
+
+          <article class="carte metier">
+            <span class="icone" aria-hidden="true">📈</span>
+            <h3>Analyste de données</h3>
+            <dl>
+              <dt>Outil d'IA utilisé</dt>
+              <dd>Outils d'analyse et de visualisation assistés par l'IA.</dd>
+              <dt>Ce qui change</dt>
+              <dd>Les rapports se créent en minutes ; l'analyste interprète les résultats.</dd>
+            </dl>
+            <label class="legende">Part des tâches assistées par l'IA : <meter min="0" max="100" low="33" high="66" optimum="50" value="60">60 %</meter> <span>60 %</span></label>
+          </article>
+
+        </div>
+        <p class="remarque">Les pourcentages sont <em>indicatifs</em> : ils résument les tendances des études citées en bas de page.</p>
+      </section>
+
+      <section id="competences">
+        <h2>Principales compétences à acquérir</h2>
+        <div class="row g-3">
+          <div class="col-sm-6 col-lg-4">
+            <div class="competence">
+              <h3>Maîtrise des outils d'IA</h3>
+              <p>Savoir choisir l'outil adapté à chaque tâche du métier.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="competence">
+              <h3>Esprit critique</h3>
+              <p>Vérifier les résultats de l'IA et détecter ses erreurs.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="competence">
+              <h3>Rédaction de consignes</h3>
+              <p>Formuler des instructions claires pour obtenir le bon résultat.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="competence">
+              <h3>Expertise métier</h3>
+              <p>Garder la connaissance qui permet de juger et de décider.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="competence">
+              <h3>Relation humaine</h3>
+              <p>Expliquer, rassurer, conseiller : ce que l'IA fait mal.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="competence">
+              <h3>Formation continue</h3>
+              <p>Mettre à jour ses compétences au rythme des outils.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <aside>
+      <h2>Vidéo</h2>
+      <div class="cadre-video">
+        <iframe src="https://www.youtube.com/embed/iJiBai7OUQY" title="Comment l'IA transforme les métiers"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+      <p class="legende-video">Comment l'IA transforme les métiers</p>
+    </aside>
+  </main>
+
+  <!-- ===== Pied de page ===== -->
+  <footer>
+    <div class="bloc-footer">
+      <h2>Pour en savoir plus</h2>
+      <ul>
+        <li><a href="https://www.lequotidiendumedecin.fr/specialites/radiologie/les-radiologues-remplaces-par-lintelligence-artificielle-un-interne-sattaque-aux-idees-recues" target="_blank">Le Quotidien du Médecin : l'IA et les radiologues</a></li>
+        <li><a href="https://www.ultralytics.com/fr/blog/ai-and-radiology-a-new-era-of-precision-and-efficiency" target="_blank">Ultralytics : l'IA en radiologie</a></li>
+        <li><a href="https://www.tunisienumerique.com/marche-de-lemploi-face-a-lia-quels-metiers-vont-disparaitre-et-lesquels-vont-exploser-video/" target="_blank">Tunisie Numérique : l'emploi face à l'IA</a></li>
+        <li><a href="https://www.francetravail.fr/actualites/le-dossier/les-metiers-de-demain.html" target="_blank">France Travail : les métiers de demain</a></li>
+      </ul>
+    </div>
+    <address>
+      Projet Programmation Web 1 – 2026/2027<br>
+      Réalisé par <strong>Ben Toumi Oubayd ElMajid</strong><br>
+      2LNBC2 – ISG Tunis
+    </address>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+</body>
+</html>

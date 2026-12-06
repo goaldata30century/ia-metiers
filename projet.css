@@ -1,0 +1,312 @@
+/* =====================================================
+   projet.css : feuille de style de la page d'accueil
+   ===================================================== */
+
+/* ---------- Sélecteur universel + éléments ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background-color: #f4f7fb;
+  line-height: 1.5;
+}
+
+::selection { background-color: rgb(20, 58, 75); color: white; }
+
+h2 {
+  color: rgb(20, 58, 75);
+  font-size: 1.7rem;
+  border-bottom: 3px solid #e74c3c;
+  display: inline-block;
+  padding-bottom: 0.3rem;
+}
+
+p { font-size: 1.15rem; }
+
+/* ---------- Menu (Flexbox) ---------- */
+.menu {
+  background-color: rgb(20, 58, 75);
+  position: sticky;           /* le menu reste en haut */
+  top: 0;
+  z-index: 10;
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: block;
+  color: white;
+  padding: 1rem 1.2rem;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.menu a:hover { background-color: rgba(255, 255, 255, 0.15); color: #ffb3a7; }
+
+/* sélecteur d'attribut : la page en cours est soulignée */
+.menu a[aria-current="page"] { border-bottom: 4px solid #e74c3c; font-weight: bold; }
+
+/* ---------- Bannière (Flexbox + animations) ---------- */
+.banniere {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2.5rem 5%;
+  color: white;
+  background: linear-gradient(120deg, rgb(20, 58, 75), #1f6fb2, rgb(20, 58, 75));
+  background-size: 300% 300%;
+  animation: degrade 10s ease infinite;
+}
+
+.banniere figure { margin: 0; }
+
+.banniere img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+  animation: flotter 3s ease-in-out infinite;
+  transition: transform 0.5s;
+}
+
+.banniere img:hover { transform: rotate(360deg) scale(1.1); }
+
+.banniere h1 {
+  margin: 0;
+  font-size: 2.8rem;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  animation: glisser 1s ease-out;
+}
+
+.banniere p { margin: 0.5rem 0 0; font-size: 1.3rem; }
+
+/* une couleur par catégorie */
+.mot-rouge { color: #ff8a7a; font-weight: bold; }
+.mot-bleu  { color: #8cc8ff; font-weight: bold; }
+.mot-vert  { color: #8ef0b0; font-weight: bold; }
+
+/* ---------- Contenu principal ---------- */
+main { padding: 1rem 8%; }
+
+main > section {
+  margin: 2rem 0;
+  animation: apparaitre 0.8s ease-out both;
+}
+
+#presentation > p:first-of-type::first-letter {
+  font-size: 2.6rem;
+  font-weight: bold;
+  color: #e74c3c;
+}
+
+mark { background-color: #ffe08a; padding: 0 0.2rem; }
+
+/* cartes de chiffres clés (Flexbox) */
+.chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.chiffre {
+  flex: 1 1 200px;
+  text-align: center;
+  background-color: white;
+  border-radius: 15px;
+  padding: 1.2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.chiffre:hover { transform: translateY(-8px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18); }
+
+.chiffre p { margin: 0.3rem 0; }
+
+.chiffre .nombre { font-size: 2.5rem; font-weight: bold; }
+
+/* pseudo-classe nth-child : une couleur par carte */
+.chiffre:nth-child(1) .nombre { color: #27ae60; }
+.chiffre:nth-child(2) .nombre { color: #e74c3c; }
+.chiffre:nth-child(3) .nombre { color: #1f6fb2; }
+
+.source { font-size: 0.9rem; color: #666; }
+
+/* ---------- Tableau ---------- */
+table {
+  width: 100%;
+  font-size: 1.1rem;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+caption {
+  caption-side: top;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 0.6rem;
+  text-align: left;
+}
+
+th {
+  background-color: rgb(20, 58, 75);
+  color: white;
+  padding: 0.9rem;
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+td { padding: 0.9rem; border-bottom: 1px solid #ddd; }
+
+tbody tr { transition: background-color 0.3s; }
+tbody tr:nth-child(even) { background-color: #eef2f8; }
+
+/* une bordure colorée à gauche selon la catégorie (sélecteurs de classe) */
+tr.ligne-disp   td:first-child { border-left: 6px solid #e74c3c; }
+tr.ligne-transfo td:first-child { border-left: 6px solid #1f6fb2; }
+tr.ligne-emer   td:first-child { border-left: 6px solid #27ae60; }
+
+tbody tr:hover { background-color: #ffe9e5; }
+
+td a { color: rgb(20, 58, 75); font-weight: bold; text-decoration: none; }
+td a:hover { color: #e74c3c; text-decoration: underline; }
+
+tfoot td {
+  text-align: center;
+  font-weight: bold;
+  background-color: #dde6f1;
+  color: rgb(20, 58, 75);
+}
+
+/* ---------- Mini-test (CSS uniquement : :checked + ~) ---------- */
+.quiz fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  border: 2px dashed rgb(20, 58, 75);
+  border-radius: 15px;
+  padding: 1.5rem;
+  background-color: white;
+}
+
+.quiz legend { font-weight: bold; font-size: 1.2rem; padding: 0 0.5rem; color: rgb(20, 58, 75); }
+
+.quiz input[type="radio"] { display: none; }
+
+.quiz label {
+  padding: 0.8rem 1rem;
+  border: 2px solid #ccd6e3;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background-color 0.3s, transform 0.3s, border-color 0.3s;
+}
+
+.quiz label:hover { transform: translateX(8px); border-color: rgb(20, 58, 75); }
+
+/* la réponse cochée change de couleur */
+.quiz input:checked + label { background-color: rgb(20, 58, 75); color: white; border-color: rgb(20, 58, 75); }
+
+/* les résultats sont cachés puis affichés selon la réponse cochée */
+.resultat {
+  display: none;
+  margin: 0.5rem 0 0;
+  padding: 1rem;
+  border-radius: 10px;
+  animation: apparaitre 0.5s ease-out;
+}
+
+.res-1 { background-color: #fdecea; border-left: 6px solid #e74c3c; }
+.res-2 { background-color: #e8f1fb; border-left: 6px solid #1f6fb2; }
+.res-3 { background-color: #e8f8ee; border-left: 6px solid #27ae60; }
+
+#rep-1:checked ~ .res-1,
+#rep-2:checked ~ .res-2,
+#rep-3:checked ~ .res-3 { display: block; }
+
+.resultat a { color: rgb(20, 58, 75); font-weight: bold; }
+
+/* ---------- Pied de page (Flexbox) ---------- */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem 8%;
+  background-color: rgb(20, 58, 75);
+  color: white;
+}
+
+.bloc-footer { flex: 1 1 280px; }
+
+footer h2 { color: white; font-size: 1.2rem; border-bottom-color: #ffb3a7; }
+
+footer ul { padding-left: 1.2rem; }
+
+footer li { margin-bottom: 0.4rem; }
+
+footer a { color: #ffd2cb; }
+footer a:hover { color: white; }
+
+/* sélecteur d'attribut : flèche après les liens externes */
+footer a[target="_blank"]::after { content: " ↗"; }
+
+footer q { font-style: italic; color: #dbe7f3; }
+
+address { flex: 1 1 200px; align-self: flex-end; text-align: right; font-style: normal; }
+
+/* ---------- Animations (keyframes) ---------- */
+@keyframes degrade {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes flotter {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes glisser {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes apparaitre {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Responsive (media queries) ---------- */
+@media (max-width: 900px) {
+  main, footer { padding-left: 5%; padding-right: 5%; }
+  .banniere h1 { font-size: 2.2rem; }
+}
+
+@media (max-width: 600px) {
+  .menu ul { flex-direction: column; text-align: center; }
+  .menu { position: static; }
+  .banniere { flex-direction: column; text-align: center; }
+  .banniere img { width: 100px; height: 100px; }
+  .banniere h1 { font-size: 1.8rem; }
+  .chiffres { flex-direction: column; }
+  table { font-size: 0.95rem; }
+  th, td { padding: 0.6rem; }
+  address { text-align: left; }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Site statique sur l'impact de l'intelligence artificielle sur les métiers : disparition, transformation, émergence.">
+  <title>L'IA et les métiers</title>
+  <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+
+  <!-- ===== Menu principal ===== -->
+  <nav class="menu" aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html" aria-current="page">Accueil</a></li>
+      <li><a href="disparition.html">Métiers en voie de disparition</a></li>
+      <li><a href="transformation.html">Métiers en transformation</a></li>
+      <li><a href="emergent.html">Métiers émergents</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== Bannière ===== -->
+  <header class="banniere">
+    <figure>
+      <img src="images/logo.jpeg" alt="Logo du site : une tête humaine stylisée avec les lettres AI" title="L'IA et les métiers">
+    </figure>
+    <div class="banniere-texte">
+      <h1>L'IA et les métiers</h1>
+      <p>Quels métiers l'IA va-t-elle <span class="mot-rouge">remplacer</span>, <span class="mot-bleu">transformer</span> ou <span class="mot-vert">créer</span>&nbsp;?</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Section 1 : présentation ===== -->
+    <section id="presentation">
+      <h2>Le rôle croissant de l'IA dans le monde professionnel</h2>
+      <p>
+        L'<abbr title="Intelligence Artificielle">IA</abbr> transforme le marché du travail en profondeur.
+        Les tâches <strong>répétitives</strong> ou de <strong>saisie manuelle</strong> sont automatisées,
+        beaucoup de métiers évoluent vers une <em>collaboration entre l'humain et la machine</em>,
+        et de nouvelles professions apparaissent.
+        <mark>S'adapter en continu est devenu une condition pour garder sa place.</mark>
+      </p>
+
+      <div class="chiffres">
+        <article class="chiffre">
+          <p class="nombre">170 M</p>
+          <p>emplois créés dans le monde d'ici 2030</p>
+        </article>
+        <article class="chiffre">
+          <p class="nombre">92 M</p>
+          <p>emplois supprimés sur la même période</p>
+        </article>
+        <article class="chiffre">
+          <p class="nombre">39 %</p>
+          <p>des compétences clés vont changer d'ici 2030</p>
+        </article>
+      </div>
+      <p class="source">Source : <cite>Forum économique mondial, The Future of Jobs Report 2025</cite></p>
+    </section>
+
+    <!-- ===== Section 2 : tableau des catégories ===== -->
+    <section id="categories">
+      <h2>Les trois catégories de métiers</h2>
+      <table>
+        <caption>Cliquez sur une catégorie pour découvrir les métiers</caption>
+        <thead>
+          <tr>
+            <th>Catégorie</th>
+            <th>Exemples</th>
+            <th>Ce qui se passe</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="ligne-disp">
+            <td><a href="disparition.html">📉 Métiers en voie de disparition</a></td>
+            <td>Opérateur de saisie, agent de centre d'appels</td>
+            <td>Remplacés par l'automatisation (OCR, agents vocaux).</td>
+          </tr>
+          <tr class="ligne-transfo">
+            <td><a href="transformation.html">🔄 Métiers en transformation</a></td>
+            <td>Radiologue, développeur web</td>
+            <td>Hybridation : l'humain travaille avec l'IA.</td>
+          </tr>
+          <tr class="ligne-emer">
+            <td><a href="emergent.html">🚀 Métiers émergents</a></td>
+            <td>Ingénieur en prompt, éthicien de l'IA</td>
+            <td>Nouveaux besoins créés par l'IA.</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">3 catégories · 14 métiers présentés sur le site</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- ===== Section 3 : mini-test (HTML + CSS uniquement) ===== -->
+    <section id="test">
+      <h2>Mini-test : ton métier face à l'IA</h2>
+      <form class="quiz" action="#test">
+        <fieldset>
+          <legend>Dans ton travail, tu passes surtout ton temps à…</legend>
+
+          <input type="radio" name="tache" id="rep-1">
+          <label for="rep-1">⌨️ Recopier, trier ou saisir des informations</label>
+
+          <input type="radio" name="tache" id="rep-2">
+          <label for="rep-2">🧠 Analyser et décider avec l'aide d'outils</label>
+
+          <input type="radio" name="tache" id="rep-3">
+          <label for="rep-3">🛠️ Créer, contrôler ou encadrer des outils d'IA</label>
+
+          <p class="resultat res-1">⚠️ Ton métier est <strong>très exposé</strong>. Découvre les
+            <a href="disparition.html#competences">pistes de reconversion</a>.</p>
+          <p class="resultat res-2">🔄 Ton métier va <strong>se transformer</strong>. Voir les
+            <a href="transformation.html#competences">compétences à acquérir</a>.</p>
+          <p class="resultat res-3">🚀 Tu es sur un <strong>métier d'avenir</strong>. Découvre les
+            <a href="emergent.html#metiers">métiers émergents</a>.</p>
+        </fieldset>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ===== Pied de page ===== -->
+  <footer>
+    <div class="bloc-footer">
+      <h2>Pour en savoir plus</h2>
+      <ul>
+        <li><a href="https://www.ilo.org" target="_blank">Organisation internationale du travail (OIT)</a></li>
+        <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank">Forum économique mondial : The Future of Jobs 2025</a></li>
+        <li><a href="https://www.francetravail.fr/actualites/le-dossier/les-metiers-de-demain.html" target="_blank">France Travail : les métiers de demain</a></li>
+        <li><a href="https://www.tunisienumerique.com/marche-de-lemploi-face-a-lia-quels-metiers-vont-disparaitre-et-lesquels-vont-exploser-video/" target="_blank">Tunisie Numérique : l'emploi face à l'IA</a></li>
+      </ul>
+    </div>
+    <div class="bloc-footer">
+      <h2>Prompts utilisés</h2>
+      <ul>
+        <li><q>Liste des métiers menacés, transformés et créés par l'IA, avec la technologie responsable.</q></li>
+        <li><q>Quelles compétences acquérir pour rester employable face à l'IA ?</q></li>
+      </ul>
+    </div>
+    <address>
+      Projet Programmation Web 1 – 2026/2027<br>
+      Réalisé par <strong>Ben Toumi Oubayd ElMajid</strong><br>
+      2LNBC2 – ISG Tunis
+    </address>
+  </footer>
+
+</body>
+</html>
