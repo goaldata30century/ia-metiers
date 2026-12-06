@@ -178,7 +178,7 @@ footer {
 footer h2 { color: white; font-size: 1.2rem; border-bottom-color: #ffb3a7; }
 
 footer a { color: #ffd2cb; }
-footer a:hover { color: white; }
+footer a:hover { color: #ff4d4d; }
 
 /* sélecteur d'attribut : flèche après les liens externes */
 footer a[target="_blank"]::after { content: " ↗"; }
