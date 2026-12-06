@@ -145,7 +145,7 @@ h2 {
 dt { text-transform: uppercase; font-size: 0.8rem; }
 dd { margin: 0 0 0.6rem; }
 
-/* ---------- Compétences (pages transformation et émergents) ---------- */
+/* ---------- Compétences (3 pages) ---------- */
 .competences {
   display: flex;
   flex-wrap: wrap;
@@ -197,6 +197,7 @@ address { align-self: flex-end; text-align: right; margin: 0; }
 .theme-disp main h2,
 .theme-disp dt { color: #c0392b; border-left-color: #c0392b; }
 .theme-disp .carte { border-top-color: #c0392b; }
+.theme-disp .competences li { border-left-color: #c0392b; }
 
 /* Transformation : bleu */
 .theme-transfo .bandeau {
