@@ -230,7 +230,8 @@ address { align-self: flex-end; text-align: right; margin: 0; }
 
 @media (max-width: 600px) {
   .menu ul { flex-direction: column; text-align: center; }
-  .bandeau { flex-direction: column; text-align: center; }
+  .bandeau { flex-direction: column; text-align: center; align-items: center;
+             box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.7); }  /* assombrit l'image sur téléphone */
   .bandeau h1 { font-size: 1.8rem; }
   aside iframe { height: 200px; }
   address { text-align: left; }
